@@ -1,0 +1,29 @@
+import logoWordmarkWhite from '../assets/brand/logo-wordmark-white.png';
+import logoWordmarkRed from '../assets/brand/logo-wordmark-red.png';
+import logoComboRedGray from '../assets/brand/logo-combo-red-gray.png';
+import logoComboRed from '../assets/brand/logo-combo-red.png';
+import logoIconMarkRed from '../assets/brand/logo-icon-mark-red.png';
+import logoIconMarkWhite from '../assets/brand/logo-icon-mark-white.png';
+
+export const brandConfig = {
+  name: 'Oblivity',
+  tagline: 'Precision. Impact. Clarity.',
+  colors: {
+    primary: '#FA142F',
+    bright: '#FF334B',
+    dark: '#B50B1D',
+    subtle: 'rgba(250, 20, 47, 0.12)',
+    glow: 'rgba(250, 20, 47, 0.35)',
+    canvas: '#0E1117',
+    surface1: '#161922',
+    surface2: '#1F2330',
+  },
+  assets: {
+    logoWordmarkWhite,
+    logoWordmarkRed,
+    logoComboRedGray,
+    logoComboRed,
+    logoIconMarkRed,
+    logoIconMarkWhite,
+  }
+};

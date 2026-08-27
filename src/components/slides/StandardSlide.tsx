@@ -4,6 +4,7 @@ import { FeatureGallery } from './FeatureGallery';
 import { AboutLayout } from '../../slides/02-about/AboutLayout';
 import {
   TilesLayout,
+  AimTrainerLayout,
   SensitivityLayout,
   TechPipelineLayout,
   DataMeasurementLayout,
@@ -30,6 +31,8 @@ export const StandardSlide: React.FC<StandardSlideProps> = ({ slide }) => {
   switch (slide.layout) {
     case 'about':
       return <AboutLayout slide={slide} />;
+    case 'aim-trainer':
+      return <AimTrainerLayout slide={slide} />;
     case 'tiles':
       return <TilesLayout slide={slide} />;
     case 'sensitivity':

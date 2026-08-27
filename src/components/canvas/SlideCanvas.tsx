@@ -78,6 +78,8 @@ export const SlideCanvas: React.FC = () => {
     }
   };
 
+  const isWhiteMode = currentSlide?.theme === 'light' || currentSlide?.id === 'aim-trainer';
+
   return (
     <div
       onClick={nextStepOrSlide}
@@ -89,7 +91,7 @@ export const SlideCanvas: React.FC = () => {
       {/* Top Header Bar (Outside the slide canvas) */}
       <header 
         onClick={(e) => e.stopPropagation()} 
-        className="w-full px-8 md:px-12 py-5 sm:py-6 z-30 flex items-center justify-between pointer-events-auto select-none"
+        className="w-full px-8 md:px-12 py-5 sm:py-6 z-30 flex items-center justify-between pointer-events-auto select-none transition-colors duration-500"
       >
         {/* Top Left: Oblivity rocket logo, "Presentation for Zowie" (heavier), and "Poly Games GmbH" */}
         <div className="flex items-center gap-3 sm:gap-4">
@@ -99,20 +101,32 @@ export const SlideCanvas: React.FC = () => {
             className="h-6 sm:h-7 w-auto object-contain"
           />
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="text-xs sm:text-sm font-normal tracking-wide text-white">
+            <span className={`text-xs sm:text-sm font-normal tracking-wide transition-colors ${
+              isWhiteMode ? 'text-gray-900 font-medium' : 'text-white'
+            }`}>
               Presentation for Zowie
             </span>
-            <span className="text-gray-600 font-light select-none">•</span>
-            <span className="text-xs sm:text-sm font-light tracking-wide text-gray-400">
+            <span className={`font-light select-none transition-colors ${
+              isWhiteMode ? 'text-gray-400' : 'text-gray-600'
+            }`}>•</span>
+            <span className={`text-xs sm:text-sm font-light tracking-wide transition-colors ${
+              isWhiteMode ? 'text-gray-600' : 'text-gray-400'
+            }`}>
               Poly Games GmbH
             </span>
           </div>
         </div>
 
         {/* Top Right: Shortcut / Section jump hint */}
-        <div className="text-[11px] sm:text-xs font-mono text-gray-400 font-light flex items-center gap-1.5">
+        <div className={`text-[11px] sm:text-xs font-mono font-light flex items-center gap-1.5 transition-colors ${
+          isWhiteMode ? 'text-gray-600' : 'text-gray-400'
+        }`}>
           <span>Click any section to jump or press</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-gray-300 border border-white/10 text-[10px]">
+          <kbd className={`px-1.5 py-0.5 rounded text-[10px] transition-colors ${
+            isWhiteMode 
+              ? 'bg-black/10 text-gray-800 border border-black/15' 
+              : 'bg-white/10 text-gray-300 border border-white/10'
+          }`}>
             Space
           </kbd>
         </div>

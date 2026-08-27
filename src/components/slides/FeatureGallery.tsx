@@ -78,7 +78,6 @@ const INTERVAL_MS = 2500;
 
 export const FeatureGallery: React.FC<FeatureGalleryProps> = ({ slide }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
   const [cardBaseWidth, setCardBaseWidth] = useState<number>(450);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -102,13 +101,8 @@ export const FeatureGallery: React.FC<FeatureGalleryProps> = ({ slide }) => {
     return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  // Auto-cycle timer every 2.5 seconds
+  // Auto-cycle timer every 2.5 seconds (always cycling continuously)
   useEffect(() => {
-    if (isPaused) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
-
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => prev + 1);
     }, INTERVAL_MS);
@@ -116,7 +110,7 @@ export const FeatureGallery: React.FC<FeatureGalleryProps> = ({ slide }) => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused]);
+  }, []);
 
   const activeIndex = ((currentIndex % features.length) + features.length) % features.length;
   const currentFeature = features[activeIndex];
@@ -207,8 +201,6 @@ export const FeatureGallery: React.FC<FeatureGalleryProps> = ({ slide }) => {
           WebkitMaskImage:
             'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
         }}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
       >
         {/* Floating Navigation Chevrons (Fade in on hover) */}
         <button

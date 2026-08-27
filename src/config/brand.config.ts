@@ -37,5 +37,14 @@ export const brandConfig = {
     targetEnvironment,
     targetShatterClose,
     targetShatterWide,
+  },
+  videos: {
+    aimTraining: '/assets/AimTraining/Aim%20Training.mp4',
+    angleSwitching: '/assets/AimTraining/AngleSwitching.mp4',
+    optimalMousepath: '/assets/AimTraining/OptimalMousepath.mp4',
+    scenarioCreator: '/assets/AimTraining/ScenarioCreatorClip.mp4',
+    smartPlay: '/assets/AimTraining/SmartPlayGameplay.mp4',
+    sniperClip: '/assets/AimTraining/SniperClip.mp4',
+    thumbnailTransition: '/assets/AimTraining/ThumbnailTransition.mp4',
   }
 };

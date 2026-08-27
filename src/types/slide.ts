@@ -29,6 +29,15 @@ export interface TimelineItem {
   tag?: string;
 }
 
+export interface DetectionSystemItem {
+  id: string;
+  title: string;
+  description: string;
+  color: string;
+  tag?: string;
+  images?: string[];
+}
+
 export interface SocialChannel {
   platform: 'tiktok' | 'instagram' | 'youtube';
   handle: string;
@@ -64,12 +73,22 @@ export interface SensitivityPhase {
   placeholderText?: string;
 }
 
+export interface VideoClip {
+  id: string;
+  title: string;
+  tag: string;
+  description: string;
+  src: string;
+}
+
 export interface SlideData {
   id: string;
   type: SlideType;
+  theme?: 'dark' | 'light';
   layout?:
     | 'about'
     | 'tiles'
+    | 'aim-trainer'
     | 'sensitivity'
     | 'gallery'
     | 'tech-pipeline'
@@ -101,7 +120,9 @@ export interface SlideData {
     timeline?: TimelineItem[];
     mediaUrl?: string;
     pipelineSteps?: PipelineStep[];
+    detectionSystems?: DetectionSystemItem[];
     socialChannels?: SocialChannel[];
+    videoClips?: VideoClip[];
     formats?: Array<{
       title: string;
       subtitle?: string;

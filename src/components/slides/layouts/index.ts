@@ -12,4 +12,6 @@ export { VideoShowcaseLayout } from './VideoShowcaseLayout';
 export { SponsorshipLayout } from './SponsorshipLayout';
 export { CaseStudyGalleryLayout } from './CaseStudyGalleryLayout';
 export { MouseFinderFoldsLayout } from './MouseFinderFoldsLayout';
+export { ContentCreationHero } from './ContentCreationHero';
+export { OurFormatsLayout } from './OurFormatsLayout';
 export { DefaultSlideLayout } from './DefaultSlideLayout';

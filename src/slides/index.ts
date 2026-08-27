@@ -13,12 +13,12 @@ import { trainingPathSlide } from './11-training-path/data';
 import { mistakeRecognitionSlide } from './12-mistake-recognition/data';
 import { bigDataSlide } from './13-big-data/data';
 import { hardwareTrackingSlide } from './14-hardware-tracking/data';
-import { heroSocialMediaSlide } from './15-hero-social-media/data';
-import { socialChannelsSlide } from './16-social-channels/data';
-import { gripStrengthSlide } from './19-example-grip-strength/data';
-import { focusTargetCrosshairSlide } from './20-focus-target-crosshair/data';
-import { mouseFinderCaseStudySlide } from './21-mouse-finder-case-study/data';
-import { zowieCollaborationSlide } from './18-zowie-collaboration/data';
+import { heroSocialMediaSlide } from './18-hero-social-media/data';
+import { ourFormatsSlide } from './19-our-formats/data';
+import { gripStrengthSlide } from './20-example-grip-strength/data';
+import { focusTargetCrosshairSlide } from './21-focus-target-crosshair/data';
+import { mouseFinderCaseStudySlide } from './22-mouse-finder-case-study/data';
+import { zowieCollaborationSlide } from './23-zowie-collaboration/data';
 
 export const slides: SlideData[] = [
   heroFrontSlide,
@@ -36,7 +36,7 @@ export const slides: SlideData[] = [
   bigDataSlide,
   hardwareTrackingSlide,
   heroSocialMediaSlide,
-  socialChannelsSlide,
+  ourFormatsSlide,
   gripStrengthSlide,
   focusTargetCrosshairSlide,
   mouseFinderCaseStudySlide,

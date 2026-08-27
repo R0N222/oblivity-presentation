@@ -17,6 +17,8 @@ import {
   SponsorshipLayout,
   CaseStudyGalleryLayout,
   MouseFinderFoldsLayout,
+  ContentCreationHero,
+  OurFormatsLayout,
   DefaultSlideLayout,
 } from './layouts';
 
@@ -58,6 +60,10 @@ export const StandardSlide: React.FC<StandardSlideProps> = ({ slide }) => {
       return <CaseStudyGalleryLayout slide={slide} />;
     case 'mouse-finder-folds':
       return <MouseFinderFoldsLayout slide={slide} />;
+    case 'content-creation-hero':
+      return <ContentCreationHero slide={slide} />;
+    case 'our-formats':
+      return <OurFormatsLayout slide={slide} />;
     default:
       return <DefaultSlideLayout slide={slide} />;
   }

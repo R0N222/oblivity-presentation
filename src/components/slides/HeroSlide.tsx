@@ -4,6 +4,7 @@ import { SlideData } from '../../config/slides.config';
 import { brandConfig } from '../../config/brand.config';
 import { usePresentation } from '../../context/PresentationContext';
 import { ArrowRight, Sparkles, Compass, Crosshair, Bot, Share2, Target, Zap } from 'lucide-react';
+import { ContentCreationHero } from './layouts/ContentCreationHero';
 
 interface SlideProps {
   slide: SlideData;
@@ -17,9 +18,14 @@ const segmentIconMap: Record<string, any> = {
 };
 
 export const HeroSlide: React.FC<SlideProps> = ({ slide }) => {
-  const { currentStepIndex, nextStepOrSlide, goToSlide } = usePresentation();
+  const { currentStepIndex, nextStepOrSlide, goToSlide, slides } = usePresentation();
   const isFront = slide.content.heroVariant === 'front' || !slide.segmentNumber;
   const SegmentIcon = segmentIconMap[slide.id] || Compass;
+
+  // Dedicated Content Creation Hero Slide with Multi-Row Infinite Moving Thumbnail Carousels
+  if (slide.id === 'hero-social-media' || slide.layout === 'content-creation-hero') {
+    return <ContentCreationHero slide={slide} />;
+  }
 
   // Front Hero Slide (Slide 1) - Borderless Floating Canvas with Strong Studio Drop Shadow
   if (isFront) {
@@ -27,22 +33,26 @@ export const HeroSlide: React.FC<SlideProps> = ({ slide }) => {
       {
         title: '01. OBLIVITY 1.0',
         items: ['About Us', 'Aim Trainer', 'Sensitivity Finder'],
-        targetSlide: 1,
+        targetSlideId: 'about-oblivity',
+        fallbackIndex: 1,
       },
       {
         title: '02. AIM TRACKER',
         items: ['Image Interpretation Pipeline', 'Mechanical Performance Stats'],
-        targetSlide: 5,
+        targetSlideId: 'hero-aim-tracker',
+        fallbackIndex: 5,
       },
       {
         title: '03. OBLIVITY COACH',
         items: ['Next Gen Aim Trainer', 'Individual Aim Training Journey', 'Big Data'],
-        targetSlide: 8,
+        targetSlideId: 'hero-oblivity-coach',
+        fallbackIndex: 8,
       },
       {
         title: '04. CONTENT & MEDIA PLATFORM',
         items: ['Oblivitys Reach', 'Case Study Projects', 'Zowie & Oblivity Collaboration'],
-        targetSlide: 14,
+        targetSlideId: 'hero-social-media',
+        fallbackIndex: 15,
       }
     ];
 
@@ -167,7 +177,8 @@ export const HeroSlide: React.FC<SlideProps> = ({ slide }) => {
                 key={idx} 
                 onClick={(e) => {
                   e.stopPropagation();
-                  goToSlide(col.targetSlide, 0);
+                  const targetIdx = slides.findIndex((s) => s.id === col.targetSlideId);
+                  goToSlide(targetIdx !== -1 ? targetIdx : col.fallbackIndex, 0);
                 }}
                 className="group cursor-pointer space-y-1.5"
               >

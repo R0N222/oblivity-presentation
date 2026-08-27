@@ -119,7 +119,7 @@ export const SlideCanvas: React.FC = () => {
       </header>
 
       {/* Main Animated Viewport */}
-      <main className="flex-1 flex items-center justify-center relative w-full px-4 md:px-12 py-8 z-10">
+      <main className="flex-1 flex items-center justify-center relative w-full h-full px-4 md:px-12 py-4 z-10">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={currentSlideIndex}
@@ -128,7 +128,7 @@ export const SlideCanvas: React.FC = () => {
             initial="enter"
             animate="center"
             exit="exit"
-            className="w-full flex items-center justify-center"
+            className="w-full h-full flex items-center justify-center"
           >
             <SlideRenderer slide={currentSlide} />
           </motion.div>

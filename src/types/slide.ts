@@ -64,7 +64,9 @@ export interface SlideData {
     | 'video-showcase'
     | 'sponsorship'
     | 'case-study-gallery'
-    | 'mouse-finder-folds';
+    | 'mouse-finder-folds'
+    | 'content-creation-hero'
+    | 'our-formats';
   badge?: string;
   segmentNumber?: string;
   title: string;
@@ -81,6 +83,13 @@ export interface SlideData {
     mediaUrl?: string;
     pipelineSteps?: PipelineStep[];
     socialChannels?: SocialChannel[];
+    formats?: Array<{
+      title: string;
+      subtitle?: string;
+      description?: string;
+      imageUrl: string;
+      tag?: string;
+    }>;
     galleryImages?: Array<{
       url: string;
       title?: string;

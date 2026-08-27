@@ -15,6 +15,7 @@ import {
   SocialStatsLayout,
   VideoShowcaseLayout,
   SponsorshipLayout,
+  CaseStudyGalleryLayout,
   DefaultSlideLayout,
 } from './layouts';
 
@@ -52,6 +53,8 @@ export const StandardSlide: React.FC<StandardSlideProps> = ({ slide }) => {
       return <VideoShowcaseLayout slide={slide} />;
     case 'sponsorship':
       return <SponsorshipLayout slide={slide} />;
+    case 'case-study-gallery':
+      return <CaseStudyGalleryLayout slide={slide} />;
     default:
       return <DefaultSlideLayout slide={slide} />;
   }

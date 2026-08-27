@@ -15,7 +15,8 @@ import { bigDataSlide } from './13-big-data/data';
 import { hardwareTrackingSlide } from './14-hardware-tracking/data';
 import { heroSocialMediaSlide } from './15-hero-social-media/data';
 import { socialChannelsSlide } from './16-social-channels/data';
-import { gripStrengthSlide } from './17-example-grip-strength/data';
+import { gripStrengthSlide } from './19-example-grip-strength/data';
+import { focusTargetCrosshairSlide } from './20-focus-target-crosshair/data';
 import { zowieCollaborationSlide } from './18-zowie-collaboration/data';
 
 export const slides: SlideData[] = [
@@ -36,6 +37,7 @@ export const slides: SlideData[] = [
   heroSocialMediaSlide,
   socialChannelsSlide,
   gripStrengthSlide,
+  focusTargetCrosshairSlide,
   zowieCollaborationSlide,
 ];
 

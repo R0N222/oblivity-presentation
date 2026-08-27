@@ -62,7 +62,8 @@ export interface SlideData {
     | 'hardware-tracking'
     | 'social-stats'
     | 'video-showcase'
-    | 'sponsorship';
+    | 'sponsorship'
+    | 'case-study-gallery';
   badge?: string;
   segmentNumber?: string;
   title: string;
@@ -79,6 +80,15 @@ export interface SlideData {
     mediaUrl?: string;
     pipelineSteps?: PipelineStep[];
     socialChannels?: SocialChannel[];
+    galleryImages?: Array<{
+      url: string;
+      title?: string;
+      caption?: string;
+      tag?: string;
+      alt: string;
+      row: 'top' | 'bottom';
+      aspectRatio?: number;
+    }>;
     ctaButtonText?: string;
     ctaWebsite?: string;
     notes?: string;

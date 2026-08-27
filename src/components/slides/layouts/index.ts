@@ -1,4 +1,3 @@
-export { AboutLayout } from './AboutLayout';
 export { TilesLayout } from './TilesLayout';
 export { SensitivityLayout } from './SensitivityLayout';
 export { TechPipelineLayout } from './TechPipelineLayout';

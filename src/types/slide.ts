@@ -21,6 +21,14 @@ export interface PipelineStep {
   tag?: string;
 }
 
+export interface TimelineItem {
+  year: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  tag?: string;
+}
+
 export interface SocialChannel {
   platform: 'tiktok' | 'instagram' | 'youtube';
   handle: string;
@@ -66,6 +74,8 @@ export interface SlideData {
     bulletPoints?: string[];
     pillars?: PillarItem[];
     metrics?: MetricItem[];
+    timeline?: TimelineItem[];
+    mediaUrl?: string;
     pipelineSteps?: PipelineStep[];
     socialChannels?: SocialChannel[];
     ctaButtonText?: string;

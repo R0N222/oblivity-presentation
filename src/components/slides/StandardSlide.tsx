@@ -1,8 +1,8 @@
 import React from 'react';
 import { SlideData } from '../../config/slides.config';
 import { FeatureGallery } from './FeatureGallery';
+import { AboutLayout } from '../../slides/02-about/AboutLayout';
 import {
-  AboutLayout,
   TilesLayout,
   SensitivityLayout,
   TechPipelineLayout,

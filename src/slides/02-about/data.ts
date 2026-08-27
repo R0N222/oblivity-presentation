@@ -4,21 +4,31 @@ export const aboutSlide: SlideData = {
   id: 'about-oblivity',
   type: 'standard',
   layout: 'about',
-  badge: 'Oblivity 1.0 Heritage',
-  title: 'About Us — Oblivity v1',
-  subtitle: 'From a high school passion project to an industry-disrupting aim platform',
-  totalSteps: 3,
+  title: 'About Us and Oblivity v1',
+  subtitle: 'Founded in school and since then developed for over 4+ years now.',
+  totalSteps: 2,
   content: {
-    leadText: 'Oblivity was born to solve a fundamental problem: standard aim trainers isolate mechanics in artificial environments without measuring true biomechanical data.',
-    bulletPoints: [
-      'Started in school as a software engineering experiment dedicated to precision mouse tracking.',
-      'Official Steam release in 2022, rapidly building a dedicated competitive following.',
-      'Over 200,000+ all-time players with a Very Positive review rating from hardcore aimers.',
+    leadText: 'Founded in school and since then developed for over 4+ years now.',
+    timeline: [
+      {
+        year: '2022',
+        title: 'Oblivity Launch',
+        subtitle: '24. March 2022 • Founded in school',
+        description: 'Born as a high school physics project to scientifically determine optimal sensitivity.',
+        tag: '2022',
+      },
+      {
+        year: '2026',
+        title: '200,000+ Players',
+        subtitle: 'Very Positive (1,440+ reviews)',
+        description: '27.08.2026',
+        tag: 'Today',
+      },
     ],
     metrics: [
-      { value: '200K+', label: 'All-Time Players', detail: 'Organic Steam community' },
-      { value: '2022', label: 'Initial Launch', detail: 'Self-published release' },
-      { value: '167M+', label: 'Media Impressions', detail: 'Across social ecosystem' },
+      { value: '200,000+', label: 'Players', detail: 'Steam' },
+      { value: 'Very Positive', label: '1,440+ Reviews', detail: 'Steam Store' },
     ],
+    mediaUrl: '/assets/brand/steam-page.png',
   },
 };

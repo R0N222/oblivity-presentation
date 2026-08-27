@@ -25,8 +25,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['Switzer', 'Geist', 'system-ui', '-apple-system', 'sans-serif'],
+        title: ['Switzer', 'Geist', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Geist Mono"', '"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
         'brand-glow': '0 0 35px -5px rgba(250, 20, 47, 0.35)',

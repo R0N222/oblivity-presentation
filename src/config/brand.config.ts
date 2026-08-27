@@ -4,6 +4,9 @@ import logoComboRedGray from '../assets/brand/logo-combo-red-gray.png';
 import logoComboRed from '../assets/brand/logo-combo-red.png';
 import logoIconMarkRed from '../assets/brand/logo-icon-mark-red.png';
 import logoIconMarkWhite from '../assets/brand/logo-icon-mark-white.png';
+import targetEnvironment from '../assets/images/oblivity-target-environment.png';
+import targetShatterClose from '../assets/images/oblivity-target-shatter-close.png';
+import targetShatterWide from '../assets/images/oblivity-target-shatter-wide.png';
 
 export const brandConfig = {
   name: 'Oblivity',
@@ -18,6 +21,12 @@ export const brandConfig = {
     surface1: '#161922',
     surface2: '#1F2330',
   },
+  typography: {
+    display: 'Switzer',
+    sans: 'Geist',
+    mono: 'Geist Mono',
+    style: 'Thin & Light font weights for clean modern elegance',
+  },
   assets: {
     logoWordmarkWhite,
     logoWordmarkRed,
@@ -25,5 +34,8 @@ export const brandConfig = {
     logoComboRed,
     logoIconMarkRed,
     logoIconMarkWhite,
+    targetEnvironment,
+    targetShatterClose,
+    targetShatterWide,
   }
 };

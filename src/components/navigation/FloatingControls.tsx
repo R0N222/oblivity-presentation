@@ -1,8 +1,8 @@
 import React from 'react';
 import { usePresentation } from '../../context/PresentationContext';
 import {
-  ChevronLeft,
-  ChevronRight,
+  ChevronUp,
+  ChevronDown,
   Maximize2,
   Minimize2,
   LayoutGrid
@@ -30,25 +30,25 @@ export const FloatingControls: React.FC = () => {
       {/* Main Controls Pill */}
       <div 
         onClick={(e) => e.stopPropagation()} 
-        className="flex items-center gap-1.5 px-3 py-2 rounded-2xl glass-panel-elevated shadow-2xl border border-white/10"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-xl glass-panel-elevated shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-white/10"
       >
         {/* Previous Button */}
         <button
           onClick={prevStepOrSlide}
           disabled={isFirst}
-          title="Previous (Left Arrow / Backspace)"
-          className={`p-2 rounded-xl transition-all ${
+          title="Previous (Up Arrow / Scroll Up)"
+          className={`p-2 rounded-lg transition-all ${
             isFirst
               ? 'text-gray-600 cursor-not-allowed'
               : 'text-gray-300 hover:text-white hover:bg-white/10 active:scale-95'
           }`}
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronUp className="w-4 h-4" />
         </button>
 
         {/* Slide Counter */}
-        <div className="px-2 font-mono text-xs font-semibold text-gray-300 flex items-center gap-1 min-w-[54px] justify-center">
-          <span className="text-white font-bold">
+        <div className="px-2 font-mono text-xs font-light text-gray-300 flex items-center gap-1 min-w-[54px] justify-center">
+          <span className="text-white font-normal">
             {String(currentSlideIndex + 1).padStart(2, '0')}
           </span>
           <span className="text-gray-600">/</span>
@@ -61,14 +61,14 @@ export const FloatingControls: React.FC = () => {
         <button
           onClick={nextStepOrSlide}
           disabled={isLast}
-          title="Next (Right Arrow / Space / Click)"
-          className={`p-2 rounded-xl transition-all ${
+          title="Next (Down Arrow / Space / Scroll Down)"
+          className={`p-2 rounded-lg transition-all ${
             isLast
               ? 'text-gray-600 cursor-not-allowed'
               : 'text-gray-300 hover:text-white hover:bg-white/10 active:scale-95 text-brand-bright'
           }`}
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronDown className="w-4 h-4" />
         </button>
 
         {/* Divider */}
@@ -80,9 +80,9 @@ export const FloatingControls: React.FC = () => {
             {Array.from({ length: totalSteps + 1 }).map((_, idx) => (
               <div
                 key={idx}
-                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                className={`w-1.5 h-1.5 rounded-sm transition-all duration-300 ${
                   currentStepIndex === idx
-                    ? 'w-4 bg-brand rounded-md'
+                    ? 'w-4 bg-brand rounded-sm'
                     : currentStepIndex > idx
                     ? 'bg-gray-400'
                     : 'bg-gray-700'
@@ -99,7 +99,7 @@ export const FloatingControls: React.FC = () => {
         <button
           onClick={toggleOverview}
           title="Slide Overview Matrix (O key)"
-          className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-95"
+          className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-95"
         >
           <LayoutGrid className="w-4 h-4" />
         </button>
@@ -108,7 +108,7 @@ export const FloatingControls: React.FC = () => {
         <button
           onClick={toggleFullscreen}
           title="Toggle Fullscreen (F key)"
-          className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-95"
+          className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-95"
         >
           {isFullscreen ? (
             <Minimize2 className="w-4 h-4" />

@@ -21,6 +21,7 @@ export const useKeyboardControls = () => {
       }
 
       switch (e.code) {
+        case 'ArrowDown':
         case 'ArrowRight':
         case 'Space':
         case 'PageDown':
@@ -28,6 +29,7 @@ export const useKeyboardControls = () => {
           nextStepOrSlide();
           break;
 
+        case 'ArrowUp':
         case 'ArrowLeft':
         case 'Backspace':
         case 'PageUp':

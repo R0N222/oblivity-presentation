@@ -1,0 +1,13 @@
+export { AboutLayout } from './AboutLayout';
+export { TilesLayout } from './TilesLayout';
+export { SensitivityLayout } from './SensitivityLayout';
+export { TechPipelineLayout } from './TechPipelineLayout';
+export { DataMeasurementLayout } from './DataMeasurementLayout';
+export { NextGenLayout } from './NextGenLayout';
+export { TrainingPathLayout } from './TrainingPathLayout';
+export { MistakeRecognitionLayout } from './MistakeRecognitionLayout';
+export { BigDataLayout } from './BigDataLayout';
+export { HardwareTrackingLayout } from './HardwareTrackingLayout';
+export { SocialStatsLayout } from './SocialStatsLayout';
+export { SponsorshipLayout } from './SponsorshipLayout';
+export { DefaultSlideLayout } from './DefaultSlideLayout';

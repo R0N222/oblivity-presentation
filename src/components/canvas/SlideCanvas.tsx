@@ -6,28 +6,28 @@ import { SlideRenderer } from '../slides/SlideRenderer';
 
 const slideVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? '60%' : '-60%',
+    y: direction > 0 ? '50%' : '-50%',
     opacity: 0,
-    scale: 0.94,
-    filter: 'blur(8px)',
+    scale: 0.96,
+    filter: 'blur(6px)',
   }),
   center: {
-    x: 0,
+    y: 0,
     opacity: 1,
     scale: 1,
     filter: 'blur(0px)',
     transition: {
-      duration: 0.55,
+      duration: 0.45,
       ease: [0.16, 1, 0.3, 1],
     },
   },
   exit: (direction: number) => ({
-    x: direction > 0 ? '-60%' : '60%',
+    y: direction > 0 ? '-50%' : '50%',
     opacity: 0,
-    scale: 0.94,
-    filter: 'blur(8px)',
+    scale: 0.96,
+    filter: 'blur(6px)',
     transition: {
-      duration: 0.45,
+      duration: 0.35,
       ease: [0.16, 1, 0.3, 1],
     },
   }),
@@ -42,54 +42,79 @@ export const SlideCanvas: React.FC = () => {
     prevStepOrSlide
   } = usePresentation();
 
-  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const lastWheelTime = useRef<number>(0);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX.current - touchEndX;
+    if (touchStartY.current === null) return;
+    const touchEndY = e.changedTouches[0].clientY;
+    const diffY = touchStartY.current - touchEndY;
 
-    if (diff > 50) {
-      // Swiped left -> Next
+    if (diffY > 40) {
+      // Swiped up -> Next
       nextStepOrSlide();
-    } else if (diff < -50) {
-      // Swiped right -> Prev
+    } else if (diffY < -40) {
+      // Swiped down -> Prev
       prevStepOrSlide();
     }
-    touchStartX.current = null;
+    touchStartY.current = null;
+  };
+
+  const handleWheel = (e: React.WheelEvent) => {
+    const now = Date.now();
+    if (now - lastWheelTime.current < 450) return;
+
+    if (Math.abs(e.deltaY) > 25) {
+      lastWheelTime.current = now;
+      if (e.deltaY > 0) {
+        nextStepOrSlide();
+      } else {
+        prevStepOrSlide();
+      }
+    }
   };
 
   return (
     <div
       onClick={nextStepOrSlide}
+      onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative w-full h-full flex flex-col justify-between overflow-hidden cursor-pointer"
     >
-      {/* Top Header Bar */}
+      {/* Top Header Bar (Outside the slide canvas) */}
       <header 
         onClick={(e) => e.stopPropagation()} 
-        className="w-full px-8 py-6 z-30 flex items-center justify-between pointer-events-auto"
+        className="w-full px-8 md:px-12 py-5 sm:py-6 z-30 flex items-center justify-between pointer-events-auto select-none"
       >
-        <div className="flex items-center gap-3">
+        {/* Top Left: Oblivity rocket logo, "Presentation for Zowie" (heavier), and "Poly Games GmbH" */}
+        <div className="flex items-center gap-3 sm:gap-4">
           <img
             src={brandConfig.assets.logoIconMarkRed}
-            alt="Oblivity Icon"
-            className="h-7 w-auto object-contain"
+            alt="Oblivity Rocket"
+            className="h-6 sm:h-7 w-auto object-contain"
           />
-          <img
-            src={brandConfig.assets.logoWordmarkWhite}
-            alt="Oblivity"
-            className="h-5 w-auto object-contain"
-          />
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="text-xs sm:text-sm font-normal tracking-wide text-white">
+              Presentation for Zowie
+            </span>
+            <span className="text-gray-600 font-light select-none">•</span>
+            <span className="text-xs sm:text-sm font-light tracking-wide text-gray-400">
+              Poly Games GmbH
+            </span>
+          </div>
         </div>
 
-        <div className="text-xs text-gray-500 font-mono hidden sm:block">
-          Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-gray-300 text-[10px]">Space</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-gray-300 text-[10px]">Click</kbd> to advance
+        {/* Top Right: Shortcut / Section jump hint */}
+        <div className="text-[11px] sm:text-xs font-mono text-gray-400 font-light flex items-center gap-1.5">
+          <span>Click any section to jump or press</span>
+          <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-gray-300 border border-white/10 text-[10px]">
+            Space
+          </kbd>
         </div>
       </header>
 

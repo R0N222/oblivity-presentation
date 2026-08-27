@@ -5,6 +5,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    open: true
+    open: true,
+    watch: {
+      ignored: ['**/dist/**', '**/dist-single/**', '**/export/**', '**/*.mp4', '**/*.mov']
+    }
   }
 });

@@ -21,6 +21,15 @@ export interface PipelineStep {
   tag?: string;
 }
 
+export interface DetectionSystemItem {
+  id: string;
+  title: string;
+  description: string;
+  color: string;
+  tag?: string;
+  images?: string[];
+}
+
 export interface SocialChannel {
   platform: 'tiktok' | 'instagram' | 'youtube';
   handle: string;
@@ -37,12 +46,22 @@ export interface ScatterPoint {
   speed: number;
 }
 
+export interface VideoClip {
+  id: string;
+  title: string;
+  tag: string;
+  description: string;
+  src: string;
+}
+
 export interface SlideData {
   id: string;
   type: SlideType;
+  theme?: 'dark' | 'light';
   layout?:
     | 'about'
     | 'tiles'
+    | 'aim-trainer'
     | 'sensitivity'
     | 'gallery'
     | 'tech-pipeline'
@@ -67,7 +86,9 @@ export interface SlideData {
     pillars?: PillarItem[];
     metrics?: MetricItem[];
     pipelineSteps?: PipelineStep[];
+    detectionSystems?: DetectionSystemItem[];
     socialChannels?: SocialChannel[];
+    videoClips?: VideoClip[];
     ctaButtonText?: string;
     ctaWebsite?: string;
     notes?: string;

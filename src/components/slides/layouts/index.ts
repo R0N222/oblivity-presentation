@@ -1,10 +1,11 @@
 export { AboutLayout } from './AboutLayout';
 export { TilesLayout } from './TilesLayout';
+export { AimTrainerLayout } from '../../../slides/03-aim-trainer/AimTrainerLayout';
 export { SensitivityLayout } from './SensitivityLayout';
-export { TechPipelineLayout } from './TechPipelineLayout';
+export { AimTrackerTechLayout, AimTrackerTechLayout as TechPipelineLayout } from '../../../slides/07-aim-tracker-tech/AimTrackerTechLayout';
 export { DataMeasurementLayout } from './DataMeasurementLayout';
 export { NextGenLayout } from './NextGenLayout';
-export { TrainingPathLayout } from './TrainingPathLayout';
+export { TrainingPathLayout } from '../../../slides/11-training-path/TrainingPathLayout';
 export { MistakeRecognitionLayout } from './MistakeRecognitionLayout';
 export { BigDataLayout } from './BigDataLayout';
 export { HardwareTrackingLayout } from './HardwareTrackingLayout';

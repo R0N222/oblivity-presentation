@@ -94,6 +94,11 @@ export const PresentationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
   }, []);
 
+  // Expose for testing/scripts
+  useEffect(() => {
+    (window as any).__goToSlide = goToSlide;
+  }, [goToSlide]);
+
   // Sync fullscreen state if user exits via ESC
   useEffect(() => {
     const handleFullscreenChange = () => {

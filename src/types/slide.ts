@@ -81,6 +81,25 @@ export interface VideoClip {
   src: string;
 }
 
+export interface BigDataStep {
+  id: string;
+  stepNumber: string;
+  title: string;
+  description?: string;
+  videoUrl?: string;
+  metrics?: Array<{
+    name: string;
+    value: string;
+    detail?: string;
+  }>;
+  comparisons?: Array<{
+    metric: string;
+    delta: string;
+    isPositive: boolean;
+    detail?: string;
+  }>;
+}
+
 export interface SlideData {
   id: string;
   type: SlideType;
@@ -151,6 +170,7 @@ export interface SlideData {
       }>;
     }>;
     sensitivityPhases?: SensitivityPhase[];
+    bigDataSteps?: BigDataStep[];
     ctaButtonText?: string;
     ctaWebsite?: string;
     notes?: string;

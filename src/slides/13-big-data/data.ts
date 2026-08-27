@@ -4,21 +4,49 @@ export const bigDataSlide: SlideData = {
   id: 'big-data',
   type: 'standard',
   layout: 'big-data',
-  badge: 'Statistical Depth',
   title: 'Big Data Makes It Possible',
-  subtitle: 'Recording full-resolution telemetry and benchmarking against global skill tiers',
-  totalSteps: 3,
+  totalSteps: 2,
   content: {
-    leadText: 'Every frame and mouse impulse is captured in a high-density replay store, enabling unprecedented statistical depth.',
-    bulletPoints: [
-      'Full Resolution Recording — Frame-by-frame mouse telemetry, acceleration curves, and sub-pixel deviation.',
-      'Multi-Subsystem Analysis — Automated isolation of overshoot, undershoot, path jitter, and tension hesitation.',
-      'Global Peer Benchmarking — "You make this micro-correction error 10% more frequently than other aimers in your skill tier."',
-    ],
-    metrics: [
-      { value: '1000Hz', label: 'Polling Ingestion Rate', detail: 'Sub-millisecond data fidelity' },
-      { value: '10+', label: 'Aim Sub-Systems Analyzed', detail: 'Flick, micro, tracking, etc.' },
-      { value: 'Top 1%', label: 'Percentile Benchmarking', detail: 'Against competitive rank data' },
+    bigDataSteps: [
+      {
+        id: 'record-lock-step',
+        stepNumber: '01',
+        title: 'Record everything in Lock Step Replays',
+        description: 'They allow in realtime to rewind, and continue playing from an older position.',
+        videoUrl: '/assets/Oblivity_2/Replaysystem.mov',
+      },
+      {
+        id: 'process-recorded-data',
+        stepNumber: '02',
+        title: 'Process the Recorded Data',
+        metrics: [
+          { name: 'Path Efficiency', value: '98.2%', detail: 'Direct path vs actual trajectory' },
+          { name: 'Smoothness', value: '0.042', detail: 'Micro-jitter velocity variance' },
+          { name: 'Overshoot', value: '+1.8 px', detail: 'Target entry overshoot deviation' },
+          { name: 'Undershoot', value: '-0.4 px', detail: 'Correction deceleration delta' },
+          { name: 'Target Order Score', value: '94.5', detail: 'Optimal acquisition sequence' },
+        ],
+      },
+      {
+        id: 'compare-peer-data',
+        stepNumber: '03',
+        title: 'Compare it against thousands of other players in the same skill level to find strengths and weaknesses',
+        comparisons: [
+          {
+            metric: 'Path Efficiency',
+            delta: '+10%',
+            isPositive: true,
+            detail: 'Better than peer skill tier average',
+          },
+          {
+            metric: 'Target Estimation',
+            delta: '-4%',
+            isPositive: false,
+            detail: 'Worse than peer skill tier average',
+          },
+        ],
+      },
     ],
   },
 };
+

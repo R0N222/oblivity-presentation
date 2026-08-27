@@ -11,4 +11,5 @@ export { SocialStatsLayout } from './SocialStatsLayout';
 export { VideoShowcaseLayout } from './VideoShowcaseLayout';
 export { SponsorshipLayout } from './SponsorshipLayout';
 export { CaseStudyGalleryLayout } from './CaseStudyGalleryLayout';
+export { MouseFinderFoldsLayout } from './MouseFinderFoldsLayout';
 export { DefaultSlideLayout } from './DefaultSlideLayout';

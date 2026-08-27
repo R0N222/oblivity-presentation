@@ -63,7 +63,8 @@ export interface SlideData {
     | 'social-stats'
     | 'video-showcase'
     | 'sponsorship'
-    | 'case-study-gallery';
+    | 'case-study-gallery'
+    | 'mouse-finder-folds';
   badge?: string;
   segmentNumber?: string;
   title: string;
@@ -88,6 +89,17 @@ export interface SlideData {
       alt: string;
       row: 'top' | 'bottom';
       aspectRatio?: number;
+    }>;
+    folds?: Array<{
+      id: string;
+      title: string;
+      subtitle?: string;
+      tag?: string;
+      images: Array<{
+        url: string;
+        alt: string;
+        aspectRatio?: number;
+      }>;
     }>;
     ctaButtonText?: string;
     ctaWebsite?: string;

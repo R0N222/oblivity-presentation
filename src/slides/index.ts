@@ -17,6 +17,7 @@ import { heroSocialMediaSlide } from './15-hero-social-media/data';
 import { socialChannelsSlide } from './16-social-channels/data';
 import { gripStrengthSlide } from './19-example-grip-strength/data';
 import { focusTargetCrosshairSlide } from './20-focus-target-crosshair/data';
+import { mouseFinderCaseStudySlide } from './21-mouse-finder-case-study/data';
 import { zowieCollaborationSlide } from './18-zowie-collaboration/data';
 
 export const slides: SlideData[] = [
@@ -38,6 +39,7 @@ export const slides: SlideData[] = [
   socialChannelsSlide,
   gripStrengthSlide,
   focusTargetCrosshairSlide,
+  mouseFinderCaseStudySlide,
   zowieCollaborationSlide,
 ];
 

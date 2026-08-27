@@ -61,6 +61,7 @@ export interface SlideData {
     | 'big-data'
     | 'hardware-tracking'
     | 'social-stats'
+    | 'video-showcase'
     | 'sponsorship';
   badge?: string;
   segmentNumber?: string;

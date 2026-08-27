@@ -13,6 +13,7 @@ import {
   BigDataLayout,
   HardwareTrackingLayout,
   SocialStatsLayout,
+  VideoShowcaseLayout,
   SponsorshipLayout,
   DefaultSlideLayout,
 } from './layouts';
@@ -47,6 +48,8 @@ export const StandardSlide: React.FC<StandardSlideProps> = ({ slide }) => {
       return <HardwareTrackingLayout slide={slide} />;
     case 'social-stats':
       return <SocialStatsLayout slide={slide} />;
+    case 'video-showcase':
+      return <VideoShowcaseLayout slide={slide} />;
     case 'sponsorship':
       return <SponsorshipLayout slide={slide} />;
     default:

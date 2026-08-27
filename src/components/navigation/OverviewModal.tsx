@@ -34,7 +34,7 @@ export const OverviewModal: React.FC = () => {
               </div>
               <div>
                 <h2 className="text-xl font-display font-light md:font-normal text-white">Presentation Matrix</h2>
-                <p className="text-xs text-gray-400 font-light">17 Slides: 4 Hero Segment Introductions & 13 Standard Deep Dives</p>
+                <p className="text-xs text-gray-400 font-light">{slides.length} Slides: 4 Hero Segment Introductions & {slides.length - 4} Standard Deep Dives</p>
               </div>
             </div>
 

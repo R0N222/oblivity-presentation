@@ -8,5 +8,6 @@ export { MistakeRecognitionLayout } from './MistakeRecognitionLayout';
 export { BigDataLayout } from './BigDataLayout';
 export { HardwareTrackingLayout } from './HardwareTrackingLayout';
 export { SocialStatsLayout } from './SocialStatsLayout';
+export { VideoShowcaseLayout } from './VideoShowcaseLayout';
 export { SponsorshipLayout } from './SponsorshipLayout';
 export { DefaultSlideLayout } from './DefaultSlideLayout';

@@ -45,6 +45,25 @@ export interface ScatterPoint {
   speed: number;
 }
 
+export interface SensitivityPhaseItem {
+  id: string;
+  stepNumber: string;
+  title: string;
+  videoUrl: string;
+  tag?: string;
+  description?: string;
+}
+
+export interface SensitivityPhase {
+  phaseNumber: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  items?: SensitivityPhaseItem[];
+  placeholder?: boolean;
+  placeholderText?: string;
+}
+
 export interface SlideData {
   id: string;
   type: SlideType;
@@ -110,6 +129,7 @@ export interface SlideData {
         aspectRatio?: number;
       }>;
     }>;
+    sensitivityPhases?: SensitivityPhase[];
     ctaButtonText?: string;
     ctaWebsite?: string;
     notes?: string;

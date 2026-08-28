@@ -30,7 +30,7 @@ export const SponsorshipLayout: React.FC<LayoutProps> = ({ slide }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
         {slide.content.pillars?.map((item, idx) => {
           const isHighlighted = currentStepIndex === idx + 1;
-          const Icon = iconMap[item.icon] || Trophy;
+          const Icon = (item.icon && iconMap[item.icon]) || Trophy;
           return (
             <motion.div
               key={idx}

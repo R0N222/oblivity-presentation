@@ -14,5 +14,7 @@ export { SponsorshipLayout } from './SponsorshipLayout';
 export { CaseStudyGalleryLayout } from './CaseStudyGalleryLayout';
 export { MouseFinderFoldsLayout } from './MouseFinderFoldsLayout';
 export { ContentCreationHero } from './ContentCreationHero';
+export { AimTrackerHeroLayout } from './AimTrackerHeroLayout';
+export { OblivityCoachHeroLayout } from './OblivityCoachHeroLayout';
 export { OurFormatsLayout } from './OurFormatsLayout';
 export { DefaultSlideLayout } from './DefaultSlideLayout';

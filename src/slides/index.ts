@@ -7,7 +7,6 @@ import { featureGallerySlide } from './05-feature-gallery/data';
 import { heroAimTrackerSlide } from './06-hero-aim-tracker/data';
 import { aimTrackerTechSlide } from './07-aim-tracker-tech/data';
 import { heroOblivityCoachSlide } from './09-hero-oblivity-coach/data';
-import { nextGenAimTrainerSlide } from './10-next-gen-aim-trainer/data';
 import { trainingPathSlide } from './11-training-path/data';
 import { mistakeRecognitionSlide } from './12-mistake-recognition/data';
 import { bigDataSlide } from './13-big-data/data';
@@ -27,7 +26,6 @@ export const slides: SlideData[] = [
   heroAimTrackerSlide,
   aimTrackerTechSlide,
   heroOblivityCoachSlide,
-  nextGenAimTrainerSlide,
   trainingPathSlide,
   mistakeRecognitionSlide,
   bigDataSlide,

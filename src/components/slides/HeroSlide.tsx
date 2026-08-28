@@ -5,6 +5,8 @@ import { brandConfig } from '../../config/brand.config';
 import { usePresentation } from '../../context/PresentationContext';
 import { ArrowRight, Sparkles, Compass, Crosshair, Bot, Share2, Target, Zap } from 'lucide-react';
 import { ContentCreationHero } from './layouts/ContentCreationHero';
+import { AimTrackerHeroLayout } from './layouts/AimTrackerHeroLayout';
+import { OblivityCoachHeroLayout } from './layouts/OblivityCoachHeroLayout';
 
 interface SlideProps {
   slide: SlideData;
@@ -22,9 +24,19 @@ export const HeroSlide: React.FC<SlideProps> = ({ slide }) => {
   const isFront = slide.content.heroVariant === 'front' || !slide.segmentNumber;
   const SegmentIcon = segmentIconMap[slide.id] || Compass;
 
+  // Dedicated Aim Tracker Hero Slide with 2x2 Image Grid & Floating Studio Canvas
+  if (slide.id === 'hero-aim-tracker' || slide.layout === 'aim-tracker-hero') {
+    return <AimTrackerHeroLayout slide={slide} />;
+  }
+
   // Dedicated Content Creation Hero Slide with Multi-Row Infinite Moving Thumbnail Carousels
   if (slide.id === 'hero-social-media' || slide.layout === 'content-creation-hero') {
     return <ContentCreationHero slide={slide} />;
+  }
+
+  // Dedicated Oblivity Coach Hero Slide with Full-Bleed Borderless Canvas & Smooth Color Waves
+  if (slide.id === 'hero-oblivity-coach' || slide.layout === 'coach-hero') {
+    return <OblivityCoachHeroLayout slide={slide} />;
   }
 
   // Front Hero Slide (Slide 1) - Borderless Floating Canvas with Strong Studio Drop Shadow

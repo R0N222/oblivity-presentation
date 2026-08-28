@@ -10,7 +10,7 @@ export const aimTrackerTechSlide: SlideData = {
   totalSteps: 0,
   content: {
     heroVariant: 'segment',
-    tagline: 'Video Input -> Computer Vision -> Objective Aiming Telemetry',
+    tagline: 'Video input -> Interpretation -> Aim Mechanics Performance Data',
     leadText: 'Using computer vision and custom labeled datasets, Aim Tracker inspects gameplay without requiring intrusive game-client hooks.',
     detectionSystems: [
       {

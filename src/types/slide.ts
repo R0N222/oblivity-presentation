@@ -1,7 +1,7 @@
 export type SlideType = 'hero' | 'standard';
 
 export interface PillarItem {
-  icon: string;
+  icon?: string;
   title: string;
   description: string;
   highlight?: string;
@@ -123,6 +123,8 @@ export interface SlideData {
     | 'case-study-gallery'
     | 'mouse-finder-folds'
     | 'content-creation-hero'
+    | 'aim-tracker-hero'
+    | 'coach-hero'
     | 'our-formats';
   badge?: string;
   segmentNumber?: string;

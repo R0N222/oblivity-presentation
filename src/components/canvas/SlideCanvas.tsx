@@ -79,6 +79,7 @@ export const SlideCanvas: React.FC = () => {
   };
 
   const isWhiteMode = currentSlide?.theme === 'light' || currentSlide?.id === 'aim-trainer';
+  const isFrameless = currentSlide?.layout === 'coach-hero' || currentSlide?.id === 'hero-oblivity-coach';
 
   return (
     <div
@@ -133,7 +134,11 @@ export const SlideCanvas: React.FC = () => {
       </header>
 
       {/* Main Animated Viewport */}
-      <main className="flex-1 flex items-center justify-center relative w-full h-full px-4 md:px-12 py-4 z-10">
+      <main className={
+        isFrameless
+          ? "absolute inset-0 w-full h-full flex items-center justify-center z-10 p-0"
+          : "flex-1 flex items-center justify-center relative w-full h-full px-4 md:px-12 py-4 z-10"
+      }>
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={currentSlideIndex}
@@ -150,7 +155,7 @@ export const SlideCanvas: React.FC = () => {
       </main>
 
       {/* Bottom spacer for floating HUD dock */}
-      <footer className="h-20 w-full pointer-events-none z-10" />
+      {!isFrameless && <footer className="h-20 w-full pointer-events-none z-10" />}
     </div>
   );
 };

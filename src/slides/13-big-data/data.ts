@@ -11,14 +11,15 @@ export const bigDataSlide: SlideData = {
       {
         id: 'record-lock-step',
         stepNumber: '01',
-        title: 'Record everything in Lock Step Replays',
-        description: 'They allow in realtime to rewind, and continue playing from an older position.',
+        title: 'Record Everything in Lock-Step Replays',
+        description: 'The replay is recorded in realtime, allowing entering midscenario with one click. Allows to Rewind and Rewatch your runs.',
         videoUrl: '/assets/Oblivity_2/Replaysystem.mov',
       },
       {
         id: 'process-recorded-data',
         stepNumber: '02',
         title: 'Process the Recorded Data',
+        description: 'Segment movements into micro-movements. Analyze and evaluate performance scores in real time.',
         metrics: [
           { name: 'Path Efficiency', value: '98.2%', detail: 'Direct path vs actual trajectory' },
           { name: 'Smoothness', value: '0.042', detail: 'Micro-jitter velocity variance' },
@@ -30,19 +31,19 @@ export const bigDataSlide: SlideData = {
       {
         id: 'compare-peer-data',
         stepNumber: '03',
-        title: 'Compare it against thousands of other players in the same skill level to find strengths and weaknesses',
+        title: 'Compare Against Thousands of Other Players in the Same Skill Level to Find Strengths and Weaknesses',
         comparisons: [
           {
             metric: 'Path Efficiency',
             delta: '+10%',
             isPositive: true,
-            detail: 'Better than peer skill tier average',
+            detail: 'Better in Path Efficiency',
           },
           {
             metric: 'Target Estimation',
             delta: '-4%',
             isPositive: false,
-            detail: 'Worse than peer skill tier average',
+            detail: 'Worse in Target Estimation',
           },
         ],
       },

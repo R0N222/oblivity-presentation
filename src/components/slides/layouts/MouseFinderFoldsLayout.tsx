@@ -39,14 +39,10 @@ export const MouseFinderFoldsLayout: React.FC<MouseFinderFoldsLayoutProps> = ({ 
           const Icon = iconMap[fold.id] || Sparkles;
 
           return (
-            <motion.div
+            <div
               key={fold.id}
-              layout
-              transition={{
-                layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
-              }}
               onClick={() => setActiveFoldIndex(idx)}
-              className={`relative overflow-hidden rounded-xl sm:rounded-2xl border transition-colors duration-300 ${
+              className={`relative overflow-hidden rounded-xl sm:rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 isActive
                   ? 'lg:flex-[4.5] bg-dark-surface1 border-brand/25 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.85),0_0_20px_-6px_rgba(250,20,47,0.12)]'
                   : 'lg:flex-[0.24] bg-dark-surface1/60 hover:bg-dark-surface2 border-white/10 hover:border-white/20 cursor-pointer shadow-md'
@@ -57,8 +53,7 @@ export const MouseFinderFoldsLayout: React.FC<MouseFinderFoldsLayoutProps> = ({ 
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, delay: 0.08 }}
+                  transition={{ duration: 0.3, delay: 0.05 }}
                   className="relative w-full h-full flex flex-col min-h-[450px]"
                 >
                   {/* Floating Title & Icon Pill in Top-Left */}
@@ -124,7 +119,7 @@ export const MouseFinderFoldsLayout: React.FC<MouseFinderFoldsLayoutProps> = ({ 
                   </div>
                 </div>
               )}
-            </motion.div>
+            </div>
           );
         })}
       </div>

@@ -55,8 +55,6 @@ export const BigDataLayout: React.FC<LayoutProps> = ({ slide }) => {
           return (
             <motion.div
               key={step.id}
-              layout
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className={`w-full rounded-xl border transition-colors duration-300 overflow-hidden ${
                 isExpanded
                   ? 'bg-[#12161F] border-white/20 shadow-2xl'

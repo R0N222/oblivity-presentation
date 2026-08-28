@@ -139,7 +139,7 @@ export const SlideCanvas: React.FC = () => {
           ? "absolute inset-0 w-full h-full flex items-center justify-center z-10 p-0"
           : "flex-1 flex items-center justify-center relative w-full h-full px-4 md:px-12 py-4 z-10"
       }>
-        <AnimatePresence initial={false} custom={direction} mode="wait">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentSlideIndex}
             custom={direction}

@@ -175,6 +175,16 @@ export interface SlideData {
     bigDataSteps?: BigDataStep[];
     ctaButtonText?: string;
     ctaWebsite?: string;
+    alignmentSentence?: string;
+    alignmentTags?: string[];
+    containerTitle?: string;
+    collaborationIdeas?: Array<{
+      title: string;
+      secondaryText?: string;
+      description?: string;
+      icon?: string;
+      bullets?: string[];
+    }>;
     notes?: string;
     additionalDetails?: Record<string, any>;
   };

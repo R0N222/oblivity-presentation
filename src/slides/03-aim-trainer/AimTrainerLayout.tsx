@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideData } from '../../config/slides.config';
+import { getMediaUrl } from '../../utils/media';
 
 interface LayoutProps {
   slide: SlideData;
@@ -92,7 +93,7 @@ export const AimTrainerLayout: React.FC<LayoutProps> = ({ slide }) => {
           >
             <video
               ref={videoRef}
-              src={activeClip?.src}
+              src={getMediaUrl(activeClip?.src)}
               autoPlay
               muted
               playsInline

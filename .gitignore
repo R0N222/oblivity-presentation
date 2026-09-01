@@ -32,3 +32,13 @@ dist-ssr/
 
 # Ocastra
 .ocastra/
+
+# Video media assets (streamed from Supabase Storage)
+*.mp4
+*.mov
+*.webm
+public/assets/**/*.mp4
+public/assets/**/*.mov
+public/assets/**/*.webm
+export/
+

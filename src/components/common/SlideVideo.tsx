@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { getMediaUrl } from '../../utils/media';
 
 interface SlideVideoProps {
   src: string;
@@ -25,6 +26,7 @@ export const SlideVideo: React.FC<SlideVideoProps> = ({
   preload = 'metadata',
   isActive = true,
 }) => {
+  const videoSrc = getMediaUrl(src);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -50,7 +52,7 @@ export const SlideVideo: React.FC<SlideVideoProps> = ({
     <div className={containerClassName}>
       <video
         ref={videoRef}
-        src={src}
+        src={videoSrc}
         poster={poster}
         autoPlay={autoPlay && isActive}
         loop={loop}
@@ -71,7 +73,7 @@ export const SlideVideo: React.FC<SlideVideoProps> = ({
       {hasError && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-dark-surface-1/80 text-gray-400 text-xs p-4 text-center">
           <span>Failed to load clip</span>
-          <span className="font-mono text-[10px] text-gray-500 mt-1 truncate max-w-full">{src}</span>
+          <span className="font-mono text-[10px] text-gray-500 mt-1 truncate max-w-full">{videoSrc}</span>
         </div>
       )}
     </div>

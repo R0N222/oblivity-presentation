@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { SlideData } from '../../../config/slides.config';
 import { usePresentation } from '../../../context/PresentationContext';
+import { getMediaUrl } from '../../../utils/media';
 
 interface LayoutProps {
   slide: SlideData;
@@ -24,7 +25,7 @@ export const MistakeRecognitionLayout: React.FC<LayoutProps> = ({ slide }) => {
     }
   }, [isCurrentSlide]);
 
-  const videoSrc = slide.content.mediaUrl || '/assets/Oblivity_2/aiming-mistakes-detection.mov';
+  const videoSrc = getMediaUrl(slide.content.mediaUrl || '/assets/Oblivity_2/aiming-mistakes-detection.mov');
 
   return (
     <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 select-none flex flex-col justify-center">

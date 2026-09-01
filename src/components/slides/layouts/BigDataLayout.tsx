@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SlideData } from '../../../config/slides.config';
 import { usePresentation } from '../../../context/PresentationContext';
 import { ChevronDown, Play, Check, TrendingUp, TrendingDown, Activity } from 'lucide-react';
+import { getMediaUrl } from '../../../utils/media';
 
 interface LayoutProps {
   slide: SlideData;
@@ -120,7 +121,7 @@ export const BigDataLayout: React.FC<LayoutProps> = ({ slide }) => {
                             {step.videoUrl && (
                               <video
                                 ref={videoRef}
-                                src={step.videoUrl}
+                                src={getMediaUrl(step.videoUrl)}
                                 autoPlay
                                 muted
                                 loop

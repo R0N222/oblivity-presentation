@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { SlideData } from '../../../config/slides.config';
 import { SlideHeader } from '../SlideHeader';
 import { Eye, VolumeX } from 'lucide-react';
+import { getMediaUrl } from '../../../utils/media';
 
 interface LayoutProps {
   slide: SlideData;
@@ -12,7 +13,7 @@ export const VideoShowcaseLayout: React.FC<LayoutProps> = ({ slide }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
 
-  const videoSrc = slide.content.mediaUrl || '/assets/content/Grip Strength_1.mp4';
+  const videoSrc = getMediaUrl(slide.content.mediaUrl || '/assets/content/Grip Strength_1.mp4');
 
   useEffect(() => {
     if (videoRef.current) {

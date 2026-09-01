@@ -8,6 +8,8 @@ import targetEnvironment from '../assets/images/oblivity-target-environment.png'
 import targetShatterClose from '../assets/images/oblivity-target-shatter-close.png';
 import targetShatterWide from '../assets/images/oblivity-target-shatter-wide.png';
 
+import { getMediaUrl } from '../utils/media';
+
 export const brandConfig = {
   name: 'Oblivity',
   tagline: 'Precision. Impact. Clarity.',
@@ -39,12 +41,12 @@ export const brandConfig = {
     targetShatterWide,
   },
   videos: {
-    aimTraining: '/assets/AimTraining/Aim%20Training.mp4',
-    angleSwitching: '/assets/AimTraining/AngleSwitching.mp4',
-    optimalMousepath: '/assets/AimTraining/OptimalMousepath.mp4',
-    scenarioCreator: '/assets/AimTraining/ScenarioCreatorClip.mp4',
-    smartPlay: '/assets/AimTraining/SmartPlayGameplay.mp4',
-    sniperClip: '/assets/AimTraining/SniperClip.mp4',
-    thumbnailTransition: '/assets/AimTraining/ThumbnailTransition.mp4',
+    aimTraining: getMediaUrl('/assets/AimTraining/Aim%20Training.mp4'),
+    angleSwitching: getMediaUrl('/assets/AimTraining/AngleSwitching.mp4'),
+    optimalMousepath: getMediaUrl('/assets/AimTraining/OptimalMousepath.mp4'),
+    scenarioCreator: getMediaUrl('/assets/AimTraining/ScenarioCreatorClip.mp4'),
+    smartPlay: getMediaUrl('/assets/AimTraining/SmartPlayGameplay.mp4'),
+    sniperClip: getMediaUrl('/assets/AimTraining/SniperClip.mp4'),
+    thumbnailTransition: getMediaUrl('/assets/AimTraining/ThumbnailTransition.mp4'),
   }
 };

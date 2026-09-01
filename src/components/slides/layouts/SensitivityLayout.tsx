@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideData } from '../../../config/slides.config';
 import { usePresentation } from '../../../context/PresentationContext';
+import { getMediaUrl } from '../../../utils/media';
 
 interface LayoutProps {
   slide: SlideData;
@@ -94,7 +95,7 @@ const CyclingShort: React.FC<CyclingShortProps> = ({
         <video
           ref={videoRef}
           key={currentItem.videoUrl}
-          src={currentItem.videoUrl}
+          src={getMediaUrl(currentItem.videoUrl)}
           autoPlay={isActive}
           muted
           loop={items.length === 1}
